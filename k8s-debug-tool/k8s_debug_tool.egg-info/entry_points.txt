@@ -1,0 +1,2 @@
+[console_scripts]
+k8s-debug = k8s_tool.cli:main

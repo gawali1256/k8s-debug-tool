@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "k8s-debug-tool"
+version = "0.2.1"
+description = "CLI to inspect Kubernetes pods and common failure states in a namespace."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [{ name = "Sanket Gawali" }]
+keywords = ["kubernetes", "k8s", "debug", "cli", "pods", "devops"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: System :: Systems Administration",
+]
+dependencies = [
+    "kubernetes>=27.0.0",
+]
+
+[project.urls]
+Homepage = "https://pypi.org/project/k8s-debug-tool/"
+# Add your repo when you have one:
+# Repository = "https://github.com/YOUR_ORG/k8s-debug-tool"
+
+[project.scripts]
+k8s-debug = "k8s_tool.cli:main"
+
+[tool.setuptools]
+license-files = ["LICENSE"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["k8s_tool*"]
